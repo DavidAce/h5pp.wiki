@@ -20,7 +20,7 @@ Reading from file works similarly with `readDataset`, with the only exception th
 
 **Notes**
 
-If the type of the dataset is unknown, this can be quieried with
+If the type of the dataset is unknown, this can be queried with
 
 ```c++
 h5pp::TypeInfo typeInfo = getDatasetTypeInfo("myStdVector");
