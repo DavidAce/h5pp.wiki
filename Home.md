@@ -1,3 +1,1 @@
-
-
-## [Examples](https://github.com/DavidAce/h5pp/wiki/Examples)
+See examples on the sidebar
