@@ -17,3 +17,11 @@ Reading from file works similarly with `readDataset`, with the only exception th
         return 0;
     }
 ```
+
+**Notes**
+If the type of the dataset is unknown, this can be quieried with
+
+```c++
+h5pp::TypeInfo typeInfo = getDatasetTypeInfo("myStdVector");
+```
+where TypeInfo is a struct with information like size, dimensions and typeid of the dataset.
