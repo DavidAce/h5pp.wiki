@@ -46,7 +46,6 @@ int main() {
     //          If data not resizeable -> read from startEntries a single entry
     // If numEntries given but startEntries is not -> read the last numEntries records
 
-
     Particle particle_read;
     file.readTableEntries(particle_read, "somegroup/particleTable");
 
@@ -55,9 +54,6 @@ int main() {
               << std::endl;
 
     // Or read multiple entries into a resizeable container
-
-
-
 
     std::vector<Particle> particles_read;
     file.readTableEntries(particles_read, "somegroup/particleTable", 0, 5);
