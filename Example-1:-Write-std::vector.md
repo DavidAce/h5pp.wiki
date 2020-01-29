@@ -1,3 +1,6 @@
+To write data to file simply pass any supported object and a dataset name to `writeDataset`.
+This example shows how to do this with a vector of doubles.
+
 ```c++
 #include <h5pp/h5pp.h>
 
