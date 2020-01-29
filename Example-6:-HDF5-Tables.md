@@ -1,4 +1,5 @@
 ```c++
+
 #include <h5pp/h5pp.h>
 #include <iostream>
 
@@ -35,6 +36,17 @@ int main() {
     file.appendTableEntries(particles, "somegroup/particleTable");
 
     // Read single entry
+
+    // NOTE
+    // If none of startEntry or numEntries are given:
+    //          If data resizeable: startEntry = 0, numEntries = totalRecords
+    //          If data not resizeable: startEntry = last entry, numEntries = 1.
+    // If startEntry given but numEntries is not:
+    //          If data resizeable -> read from startEntries to the end
+    //          If data not resizeable -> read from startEntries a single entry
+    // If numEntries given but startEntries is not -> read the last numEntries records
+
+
     Particle particle_read;
     file.readTableEntries(particle_read, "somegroup/particleTable");
 
@@ -43,6 +55,10 @@ int main() {
               << std::endl;
 
     // Or read multiple entries into a resizeable container
+
+
+
+
     std::vector<Particle> particles_read;
     file.readTableEntries(particles_read, "somegroup/particleTable", 0, 5);
     std::cout << "Multiple entries read \n";
