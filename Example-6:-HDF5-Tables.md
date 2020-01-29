@@ -38,12 +38,12 @@ int main() {
     // Read single entry
 
     // NOTE
-    // If none of startEntry or numEntries are given:
-    //          If data resizeable: startEntry = 0, numEntries = totalRecords
-    //          If data not resizeable: startEntry = last entry, numEntries = 1.
+    // If none of startEntry or numEntries (args 3 and 4) are given to readTableEntries:
+    //          If container is resizeable: startEntry = 0, numEntries = totalRecords
+    //          If container is not resizeable: startEntry = last entry, numEntries = 1.
     // If startEntry given but numEntries is not:
-    //          If data resizeable -> read from startEntries to the end
-    //          If data not resizeable -> read from startEntries a single entry
+    //          If container is resizeable -> read from startEntries to the end
+    //          If container is not resizeable -> read from startEntries a single entry
     // If numEntries given but startEntries is not -> read the last numEntries records
 
     Particle particle_read;
