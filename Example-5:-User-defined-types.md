@@ -31,7 +31,7 @@ int main() {
     H5Tinsert(MY_HDF5_PARTICLE_TYPE, "dummy", HOFFSET(Particle, dummy), H5T_NATIVE_INT);
 
     std::vector<Particle> particles(10);
-    file.writeDataset(particles, MY_HDF5_PARTICLE_TYPE, "particles");
+    file.writeDataset(particles, "particles", MY_HDF5_PARTICLE_TYPE);
 
     // read it back
     std::vector<Particle> particles_read;
