@@ -1,8 +1,7 @@
 ```c++
 #include <h5pp/h5pp.h>
-
+#include <Eigen/Core>
 int main() {
-#if __has_include(<Eigen/Core>)
     // Initialize a file
     h5pp::File file("exampledir/example-step2-eigen.h5", h5pp::FilePermission::REPLACE,0);
 
@@ -17,16 +16,13 @@ int main() {
     auto m2 = file.readDataset<Eigen::MatrixXcd>("myGroup/myEigenMatrix");
 
     std::cout << m2 << std::endl;
-#else
-    std::cout << "Example 3 skipped: Eigen 3 is disabled" << std::endl;
-#endif
     return 0;
 }
 ```
 
 **Notes** 
-* Once again we make use of file permissions in the constructor of `h5pp::File`, read more under [File permissions](#file-permissions).
-* `h5pp` resizes `Eigen` containers automatically. Resizing of C-style arrays is left to the user.
-* This time we put the dataset `myEigenMatrix` inside of the HDF5 group `myMatrixCollection`, which is automatically created by `h5pp`.
+* `h5pp` resizes `Eigen` containers automatically.
+* C-style arrays are also supported but dimensions and resizing is left to the user.
+* The group `myGroup` is created automatically.
 * We can use an alternative syntax to read datasets by assignment in one line.
 
