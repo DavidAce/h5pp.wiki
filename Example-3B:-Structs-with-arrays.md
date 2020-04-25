@@ -13,7 +13,6 @@ struct SpaceTimePoint {
     std::array<double,4> coordinates = {0,0,0,0};
     char   type[10]       = "minkowski";
     void   dummy_function(int) {} // Functions are OK
-    // Se example 6 for the case of static-size array members
 };
 
 void print_point(const SpaceTimePoint &p) {
