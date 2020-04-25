@@ -13,13 +13,6 @@ int main() {
     // Write data (see example 1)
     file.writeDataset(v,"myStdVector");
 
-    // Read data. The vector is resized automatically by h5pp.
-    file.readDataset(v, "myStdVector");
-
-    // Alternatively, you can read by assignment
-    v = file.readDataset<std::vector<double>>("myStdVector");
-
     return 0;
 }
 ```
-**Notes**
