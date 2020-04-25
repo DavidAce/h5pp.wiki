@@ -3,7 +3,7 @@
 #include <iostream>
 
 // In this example we want to treat a whole struct as a single writeable unit again,
-// but as opposed to example 5, this time write it as entries in an HDF5 table.
+// but as opposed to example 3A and 3B, this time write it as entries in an HDF5 table.
 // Tables are suitable for time-series data, for instance.
 
 // To achieve this, the memory layout of the struct has to be registered with HDF5 in advance.
