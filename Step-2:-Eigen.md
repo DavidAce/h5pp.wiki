@@ -1,3 +1,4 @@
+```c++
 #include <h5pp/h5pp.h>
 
 int main() {
@@ -21,3 +22,11 @@ int main() {
 #endif
     return 0;
 }
+```
+
+**Notes** 
+* Once again we make use of file permissions in the constructor of `h5pp::File`, read more under [File permissions](#file-permissions).
+* `h5pp` resizes `Eigen` containers automatically. Resizing of C-style arrays is left to the user.
+* This time we put the dataset `myEigenMatrix` inside of the HDF5 group `myMatrixCollection`, which is automatically created by `h5pp`.
+* We can use an alternative syntax to read datasets by assignment in one line.
+
