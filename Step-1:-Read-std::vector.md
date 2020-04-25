@@ -14,6 +14,10 @@ Reading from file works similarly with `readDataset`, with the only exception th
         // Read data. The vector is resized automatically by h5pp.
         file.readDataset(v, "myStdVector");
     
+        // Alternatively, you can read by assignment
+        v = file.readDataset<std::vector<double>>("myStdVector");
+
+
         return 0;
     }
 ```
