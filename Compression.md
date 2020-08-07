@@ -28,13 +28,13 @@ file.writeDataset(data, "dsetName", H5D_CHUNKED,std::nullopt, std::nullopt, std:
 
 Here the last argument sets compression level "3". The fields with `std::nullopt` are determined automatically by ´h5pp´ but can be used to specify dimensions for the given data, the dataset dimensions, maximum dimensions and chunk dimensions.
 
-Next, consider this slightly less verbose signature: 
+One can use a slightly less verbose signature: 
 
 ```c++
 file.writeDataset_chunked(data, "dsetName", std::nullopt,std::nullopt,std::nullopt,std::nullopt, 3);
 ```
 
-And finally the most compact form for compressed datasets:
+or indeed the most compact form specifically made for compressed datasets
 
 ```c++
 file.writeDataset_compressed(data, "dsetName", 3);
