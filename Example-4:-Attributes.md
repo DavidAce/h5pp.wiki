@@ -1,6 +1,5 @@
 Metadata for a datasets or groups is stored in so-called "attributes". An attribute can be of any type, just like a dataset.
 In fact, an attribute is very similar to a dataset, with the main difference being that it is supposed to be small and stored in the metadata headers of groups or datasets. 
-Writing attributes works similarly with the function `writeAttribute(someObject,attributeName,targetLink)`.
 
 ```c++
 #include <h5pp/h5pp.h>
