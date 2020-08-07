@@ -7,7 +7,7 @@
     * Compression, disabled by default, and only available if HDF5 was built with zlib enabled.
     * Overwrite with different size (note that the file size never decreases, for instance after overwriting with a smaller dataset).
 
-To specify the layout, pass it as a third argument when writing a new dataset, for instance:
+To specify the layout manually, pass it as a third argument when writing a new dataset, for instance:
 
 ```c++
     file.writeDataset(myData, "science/myChunkedData", H5D_CHUNKED);      // Creates a chunked dataset
