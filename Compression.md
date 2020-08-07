@@ -9,6 +9,7 @@ functions to set or check the compression level:
 
 or pass a temporary compression level as the fifth argument when writing a dataset:
 ```c++
-    file.writeDataset(myData, "science/myCompressedData", H5D_CHUNKED, std::nullopt, 8); // Creates a chunked dataset with compression level 8.
+    // Creates a chunked dataset with compression level 
+    file.writeDataset(myData, "science/myCompressedData", H5D_CHUNKED, std::nullopt, 8); 8.
 ```
 
