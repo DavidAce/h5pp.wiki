@@ -1,7 +1,7 @@
 `h5pp` offers more flags for file access permissions than HDF5. The new flags are primarily intended to
 prevent accidental loss of data, but also to clarify intent and avoid mutually exclusive options. 
 
-The flags below are listed here in the order of increasing "danger" that they pose to previously existing files.
+The flags are listed in the order of increasing "danger" that they pose to previously existing files.
 
 
 | Flag | File exists | No file exists | Comment |
