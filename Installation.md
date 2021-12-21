@@ -1,6 +1,6 @@
 See full installation examples under [quickstart](https://github.com/DavidAce/h5pp/tree/master/quickstart). Find a summary below.
 
-### Option 1: Install with Conan (Recommended)
+# Option 1: Install with Conan (Recommended)
 Make sure to install and configure Conan first. You may need to add the line `compiler.cppstd=17` under `[settings]` in your conan profile `~/.conan/profile/default`.
 Add ConanCenter to your list of conan remotes, e.g. 
 
@@ -28,7 +28,7 @@ After installation, use `h5pp` like any other conan package.
 For more information refer to the [conan docs](https://docs.conan.io/en/latest/getting_started.html) or have a look at [quickstart](https://github.com/DavidAce/h5pp/tree/master/quickstart).
 
 
-### Option 2: Git clone + CMake install
+# Option 2: Git clone + CMake install
 After cloning this repository, build the library just as any CMake project. For example, run the following commands:
 
 ```bash
@@ -71,7 +71,7 @@ There are several variables you can pass to CMake to guide `find_package` calls 
   * Export Conan install (or bin) directory in the environment variable `CONAN_PREFIX`, i.e. from command line: `export CONAN_PREFIX=<path-to-conan>` 
   * Give the variable `CONAN_PREFIX` directly to CMake, i.e. from command line: `cmake -DCONAN_PREFIX:PATH=<path-to-conan> ...`
 
-##### CMake options
+## CMake options
 
 The `cmake` step above takes several options, `cmake [-DOPTIONS=var] ../ `:
 
@@ -95,12 +95,12 @@ The `cmake` step above takes several options, `cmake [-DOPTIONS=var] ../ `:
 In addition, variables such as [`<PackageName>_ROOT`](https://cmake.org/cmake/help/latest/variable/PackageName_ROOT.html) and [`<PackageName>_DIR`](https://cmake.org/cmake/help/latest/command/find_package.html) can be set to help guide CMake's `find_package` calls:
 
 
-### Option 3: Copy the headers
+# Option 3: Copy the headers
 Copy the files under `h5pp/source/include` and add `#include<h5pp/h5pp.h>`.
 Make sure to compile with `-std=c++17 -lstdc++fs` and link the dependencies `HDF5`, `Eigen3`, `fmt`, and `spdlog`. The actual linking
 is a non-trivial step, see [linking](#linking) below.
 
-### Compiler flags for Windows / MSVC
+## Compiler flags for Windows / MSVC
 To get h5pp working in MSVC the following compiler flags and definitions are recommended
 
 * `/permissive-` 
