@@ -10,4 +10,3 @@ HDF5 offers three [storage layouts](https://support.hdfgroup.org/HDF5/Tutor/layo
 
 ```c++
     file.writeDataset(myData, "science/myChunkedData", H5D_CHUNKED);      // Creates a chunked dataset
-```
