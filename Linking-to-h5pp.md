@@ -27,33 +27,47 @@ A minimal `CMakeLists.txt` to use `h5pp` would look like:
     * `/D NOMINMAX`
 
 
-If you use CMake to install and/or find `h5pp`, then no action is required since these are added automatically to the CMake target `h5pp::h5pp`. 
 
 ## Link  manually (not as easy)
+### Using command line
 From the command-line you can of course link using linker flags such as
 ```bash
- `g++ ... -std=c++17 -lstdc++fs -leigen3 -lfmt -lspdlog -lhdf5_hl -lhdf5 -pthread -lz -lsz -laec -lm -ldl  ...` 
+ `g++ ... -std=c++17 -leigen3 -lspdlog  -lfmt -lhdf5_hl -lhdf5 -lstdc++fs  -pthread -lz -lsz -laec -lm -ldl  ...` 
 ```
 provided these flags make sense on your system. 
 
-You could also use CMake's `find_package(...)` mechanism. A minimal `CMakeLists.txt` could be something like:
+### Using CMake
+You could also use CMake's `find_package(...)` mechanism. The difficult part is linking to HDF5 libraries and its dependencies. A minimal `CMakeLists.txt` could be something like this:
 
 ```cmake
-    cmake_minimum_required(VERSION 3.18)
+    cmake_minimum_required(VERSION 3.15)
     project(myProject)
     
     add_executable(myExecutable main.cpp)
     target_include_directories(myExecutable PRIVATE <path-to-h5pp-headers>)
     # Setup h5pp
     target_compile_features(myExecutable PRIVATE cxx_std_17)
-    target_link_libraries(myExecutable PRIVATE  stdc++fs) # To get <filesystem> headers working. Not needed after GCC 9.1 
+    target_link_libraries(myExecutable PRIVATE stdc++fs) # To get <filesystem> headers working before GCC 9.1 
     
-    # CMake versions >= 3.19 bundle a good FindHDF5.cmake module to use with find_package
+    # For MSVC
+    target_compile_options(myExecutable INTERFACE $<$<CXX_COMPILER_ID:MSVC>:/permissive->) # and/or logical operators on VS
+    target_compile_options(myExecutable INTERFACE $<$<CXX_COMPILER_ID:MSVC>:/EHsc>)        # try/catch without warnings on VS
+    target_compile_definitions(myExecutable INTERFACE $<$<CXX_COMPILER_ID:MSVC>:NOMINMAX>) # For std::min and std::max
+
+    # HDF5 install from source is recommended. In that case append CONFIG to find_package below. 
+    # Otherwise read more about this the native find_package module here:
+    #     https://cmake.org/cmake/help/latest/module/FindHDF5.html
     find_package(HDF5 1.8 COMPONENTS C HL REQUIRED)  # Note that h5pp only needs the C libs of HDF5.
-    target_link_libraries(myExecutable PRIVATE hdf5::hdf5_hl hdf5::hdf5) # *Should* take care of everything.
-    # Otherwise HDF5 has to be linked manually. 
-    # target_link_libraries(myExecutable PRIVATE hdf5_hl hdf5 rt dl m z pthread) # Possibly more libs, such as aec, dependending on your HDF5 installation
-    # target_include_directories(myExecutable PRIVATE <path-to-HDF5-include-dir>)
+
+    
+    # CMake versions >= 3.19 bundle FindHDF5.cmake module that defines targets to use with find_package.
+    # However, these targets are not very helpful since they only define the imported libraries 
+    # (libhdf5.<so/a/dll/lib/dylib>), and not the rest of interface libraries such as `zlib, szip, libaec,
+    # dl, pthread`. To get these you can either interrogate your HDF5 compiler executable to get the full
+    # link line (`h5cc -show`), or just use the defined CMake variables:
+    target_link_libraries(myExecutable PRIVATE ${HDF5_LIBRARIES})
+    target_compile_definitions(myExecutable PRIVATE ${HDF5_DEFINITIONS})
+    target_include_directories(myExecutable PRIVATE ${HDF5_INCLUDE_DIR})
 
 
     # The other dependencies lack find_package modules bundled with CMake, so this can be trickier.
@@ -70,9 +84,8 @@ You could also use CMake's `find_package(...)` mechanism. A minimal `CMakeLists.
 
 ```
 
-The difficult part is linking to HDF5 libraries and its dependencies.
 
-## Use the custom FindHDF5.cmake module bundled with `h5pp`
+#### Use the custom FindHDF5.cmake module bundled with `h5pp`
 When installing `h5pp`, finding HDF5 and setting up the CMake target `HDF5::HDF5` for linking is handled by a custom module for finding HDF5, defined in `cmake/modules/FindHDF5.cmake`. 
 This module wraps the default `FindHDF5.cmake` which comes with CMake and uses the same call signature, but fixes some annoyances with naming conventions in different versions of CMake and HDF5 executables.
 It reads hints passed through CMake flags to find HDF5 somewhere on your system (can be installed via,`apt`,`yum`, `brew`, `Easybuild`, etc) and defines a CMake target `HDF5::HDF5` with everything you need to link correctly.
