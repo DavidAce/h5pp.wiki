@@ -28,15 +28,15 @@ A minimal `CMakeLists.txt` to use `h5pp` would look like:
 
 
 
-## Link  manually (not as easy)
-### Using command line
+# Link  manually (not as easy)
+## Using command line
 From the command-line you can of course link using linker flags such as
 ```bash
  `g++ ... -std=c++17 -leigen3 -lspdlog  -lfmt -lhdf5_hl -lhdf5 -lstdc++fs  -pthread -lz -lsz -laec -lm -ldl  ...` 
 ```
 provided these flags make sense on your system. 
 
-### Using CMake
+## Using CMake
 You could also use CMake's `find_package(...)` mechanism. The difficult part is linking to HDF5 libraries and its dependencies. A minimal `CMakeLists.txt` could be something like this:
 
 ```cmake
@@ -85,7 +85,7 @@ You could also use CMake's `find_package(...)` mechanism. The difficult part is 
 ```
 
 
-#### Use the custom FindHDF5.cmake module bundled with `h5pp`
+### Use the custom FindHDF5.cmake module bundled with `h5pp`
 When installing `h5pp`, finding HDF5 and setting up the CMake target `HDF5::HDF5` for linking is handled by a custom module for finding HDF5, defined in `cmake/modules/FindHDF5.cmake`. 
 This module wraps the default `FindHDF5.cmake` which comes with CMake and uses the same call signature, but fixes some annoyances with naming conventions in different versions of CMake and HDF5 executables.
 It reads hints passed through CMake flags to find HDF5 somewhere on your system (can be installed via,`apt`,`yum`, `brew`, `Easybuild`, etc) and defines a CMake target `HDF5::HDF5` with everything you need to link correctly.
