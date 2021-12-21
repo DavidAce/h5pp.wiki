@@ -98,7 +98,7 @@ In addition, variables such as [`<PackageName>_ROOT`](https://cmake.org/cmake/he
 # Option 3: Copy the headers
 Copy the files under `h5pp/source/include` and add `#include<h5pp/h5pp.h>`.
 Make sure to compile with `-std=c++17 -lstdc++fs` and link the dependencies `HDF5`, `Eigen3`, `fmt`, and `spdlog`. The actual linking
-is a non-trivial step, see [linking](https://github.com/DavidAce/h5pp/wiki/Linking-to-h5pp#link-using-cmake-targets-easy).
+is a non-trivial step, see [linking](https://github.com/DavidAce/h5pp/wiki/Link-to-h5pp#link-using-cmake-targets-easy).
 
 
 # Uninstall
