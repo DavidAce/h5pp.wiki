@@ -30,7 +30,11 @@ A minimal `CMakeLists.txt` to use `h5pp` would look like:
 If you use CMake to install and/or find `h5pp`, then no action is required since these are added automatically to the CMake target `h5pp::h5pp`. 
 
 ## Link  manually (not as easy)
-From the command-line you can of course link using linker flags such as `-std=c++17 -lstdc++fs -leigen3 -lfmt -lspdlog -lhdf5_hl -lhdf5` provided these flags make sense on your system.
+From the command-line you can of course link using linker flags such as
+```bash
+ `g++ ... -std=c++17 -lstdc++fs -leigen3 -lfmt -lspdlog -lhdf5_hl -lhdf5 -pthread -lz -lsz -laec -lm -ldl  ...` 
+```
+provided these flags make sense on your system. 
 
 You could also use CMake's `find_package(...)` mechanism. A minimal `CMakeLists.txt` could be something like:
 
