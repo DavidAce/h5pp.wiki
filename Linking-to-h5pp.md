@@ -67,18 +67,19 @@ You could also use CMake's `find_package(...)` mechanism. A minimal `CMakeLists.
 ```
 
 The difficult part is linking to HDF5 libraries and its dependencies.
-#### Use the custom FindHDF5.cmake bundled with `h5pp`
-When installing `h5pp`, finding HDF5 and setting up the CMake target `hdf5::all` for linking is handled by a custom module for finding HDF5, defined in `cmake/FindHDF5.cmake`. 
+
+## Use the custom FindHDF5.cmake module bundled with `h5pp`
+When installing `h5pp`, finding HDF5 and setting up the CMake target `HDF5::HDF5` for linking is handled by a custom module for finding HDF5, defined in `cmake/modules/FindHDF5.cmake`. 
 This module wraps the default `FindHDF5.cmake` which comes with CMake and uses the same call signature, but fixes some annoyances with naming conventions in different versions of CMake and HDF5 executables.
-It reads hints passed through CMake flags to find HDF5 somewhere on your system (can be installed via,`apt`,`yum`, `brew`, `Easybuild`, etc) and defines a CMake target `hdf5::all` with everything you need to link correctly.
-Most importantly, it avoids injecting shared versions of libraries (dl, zlib, szip, aec) during static builds on older platforms.
+It reads hints passed through CMake flags to find HDF5 somewhere on your system (can be installed via,`apt`,`yum`, `brew`, `Easybuild`, etc) and defines a CMake target `HDF5::HDF5` with everything you need to link correctly.
+Most importantly, it avoids injecting shared versions of libraries (dl, zlib, szip, aec) during static builds.
 You can use the custom module too. Add the path pointing to `FindHDF5.cmake` to the variable `CMAKE_MODULE_PATH` from within your own project:
 
 ```cmake
-    list(APPEND CMAKE_MODULE_PATH path/to/h5pp/cmake/FindHDF5.cmake) # Replaces the bundled FindHDF5.cmake module
+    list(APPEND CMAKE_MODULE_PATH path/to/h5pp/cmake/modules/FindHDF5.cmake) # Replaces the bundled FindHDF5.cmake module
     find_package(HDF5 1.10 COMPONENTS C HL REQUIRED)
-    if(TARGET hdf5::all)
-            target_link_libraries(myExecutable PRIVATE hdf5::all)
+    if(TARGET HDF5::HDF5)
+            target_link_libraries(myExecutable PRIVATE HDF5::HDF5)
     endif()
 ```
 
@@ -89,5 +90,5 @@ These are variables that can be used to guide the custom `FindHDF5.cmake` module
 | `CMAKE_MODULE_PATH`    | CMake     | List of directories where `CMake` should search for find-modules |
 | `CMAKE_PREFIX_PATH`    | CMake     | List of directories where `find_package` should look for dependencies|
 | `HDF5_ROOT`            | CMake/ENV | Path to HDF5 root install directory    |
-| `HDF5_FIND_VERBOSE`    | CMake     | Prints more information about the search for HDF5. See also `HDF5_FIND_DEBUG` in the original module |
+| `HDF5_FIND_DEBUG`      | CMake     | Prints more information about the search for HDF5. See also `HDF5_FIND_DEBUG` in the original module |
 | `EBROOTHDF5`           | ENV       | Variable defined by Easybuild with `module load HDF5` |
