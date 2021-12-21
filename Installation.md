@@ -43,7 +43,7 @@ Headers will be installed under `<install-dir>/include` and config files under `
 These config files allow you to use`find_package(h5pp)` in your own projects, which in turn defines the target `h5pp::h5pp` 
 with everything you need to link `h5pp` correctly (including dependencies if you so choose: see below). 
 
-#### Opt-in automatic dependency installation with CMake
+## Opt-in automatic dependency installation with CMake
 The CMake flag `H5PP_PACKAGE_MANAGER` controls the automated behavior for finding or installing dependencies. It can take one of these string values:
 
 | Value | Description |
