@@ -20,8 +20,13 @@ A minimal `CMakeLists.txt` to use `h5pp` would look like:
 *  `h5pp::deps` collects targets to link all the dependencies that were found/downloaded when `h5pp` was installed. These can of course be used independently.
     * If `H5PP_PACKAGE_MANAGER==find|cmake|fetch|cmp|conan` the targets are `Eigen3::Eigen`,`fmt::fmt`, `spdlog::spdlog` and `HDF5::HDF5`
 *  `h5pp::flags` sets compile and linker flags to  enable C++17 and std::filesystem library, i.e. `-std=c++17` and `-lstdc++fs`. 
-    On `MSVC` it sets `/permissive-` to enable logical `and`/`or` in C++. 
+    Additionally, on MSVC the following compiler flags and definitions are set
+    * `/permissive-`  to enable logical `and`/`or` in C++.
+    * `/EHsc` 
+    * `/D NOMINMAX`
 
+
+If you use CMake to install and/or find `h5pp`, then no action is required since these are added automatically to the CMake target `h5pp::h5pp`. 
 
 ## Link  manually (not as easy)
 From the command-line you can of course link using linker flags such as `-std=c++17 -lstdc++fs -leigen3 -lfmt -lspdlog -lhdf5_hl -lhdf5` provided these flags make sense on your system.
