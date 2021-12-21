@@ -1,24 +1,14 @@
-## Compiler flags for Windows / MSVC
-To get h5pp working in MSVC the following compiler flags and definitions are recommended
-
-* `/permissive-` 
-* `/EHsc` 
-* `/D NOMINMAX`
-
-If you use CMake to install/find`h5pp`, then no action is required since these are added automatically to the CMake target `h5pp::h5pp`. 
-
-
-### Install methods
+## Installation examples
 
 For full working examples see the directory [quickstart](https://github.com/DavidAce/h5pp/tree/master/quickstart). Find a summary below.
 
-#### Option 1: Copy the headers
+### Option 1: Copy the headers
 Copy the files under `h5pp/source/include` and add `#include<h5pp/h5pp.h>`.
 Make sure to compile with `-std=c++17 -lstdc++fs` and link the dependencies `HDF5`, `Eigen3`, `fmt`, and `spdlog`. The actual linking
 is a non-trivial step, see [linking](#linking) below.
 
 
-#### Option 2: Install with Conan (Recommended)
+### Option 2: Install with Conan (Recommended)
 Make sure to install and configure Conan first. You may need to add the line `compiler.cppstd=17` under `[settings]` in your conan profile `~/.conan/profile/default`.
 Add ConanCenter to your list of conan remotes, e.g. 
 
@@ -46,7 +36,7 @@ After installation, use `h5pp` like any other conan package.
 For more information refer to the [conan docs](https://docs.conan.io/en/latest/getting_started.html) or have a look at [quickstart](https://github.com/DavidAce/h5pp/tree/master/quickstart).
 
 
-#### Option 3: Git clone + CMake install
+### Option 3: Git clone + CMake install
 After cloning this repository, build the library just as any CMake project. For example, run the following commands:
 
 ```bash
@@ -61,7 +51,7 @@ Headers will be installed under `<install-dir>/include` and config files under `
 These config files allow you to use`find_package(h5pp)` in your own projects, which in turn defines the target `h5pp::h5pp` 
 with everything you need to link `h5pp` correctly (including dependencies, if you so choose). 
 
-##### Opt-in automatic dependency installation with CMake
+#### Opt-in automatic dependency installation with CMake
 The CMake flag `H5PP_PACKAGE_MANAGER` controls the automated behavior for finding or installing dependencies. It can take one of these string values:
 
 | Value | Description |
