@@ -101,3 +101,12 @@ Make sure to compile with `-std=c++17 -lstdc++fs` and link the dependencies `HDF
 is a non-trivial step, see [linking](https://github.com/DavidAce/h5pp/wiki/Linking-to-h5pp#link-using-cmake-targets-easy).
 
 
+# Uninstall
+
+The target `uninstall` is defined by `h5pp` which removes installed headers and dependencies using their respective install manifests.
+From the build directory, run the following in the command-line to uninstall:
+
+
+```
+    cmake --build .  --target uninstall
+```
