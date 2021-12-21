@@ -8,7 +8,7 @@ A minimal `CMakeLists.txt` to use `h5pp` would look like:
     cmake_minimum_required(VERSION 3.15)
     project(myProject)
     add_executable(myExecutable main.cpp)
-    find_package(h5pp HINTS <h5pp-root-dir> REQUIRED)
+    find_package(h5pp REQUIRED)                              # Define H5PP_ROOT to guide this search
     target_link_libraries(myExecutable PRIVATE h5pp::h5pp)
 ```
 
