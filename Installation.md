@@ -98,14 +98,6 @@ In addition, variables such as [`<PackageName>_ROOT`](https://cmake.org/cmake/he
 # Option 3: Copy the headers
 Copy the files under `h5pp/source/include` and add `#include<h5pp/h5pp.h>`.
 Make sure to compile with `-std=c++17 -lstdc++fs` and link the dependencies `HDF5`, `Eigen3`, `fmt`, and `spdlog`. The actual linking
-is a non-trivial step, see [linking](#linking) below.
+is a non-trivial step, see [linking](#linking).
 
-## Compiler flags for Windows / MSVC
-To get h5pp working in MSVC the following compiler flags and definitions are recommended
-
-* `/permissive-` 
-* `/EHsc` 
-* `/D NOMINMAX`
-
-If you use CMake to install and/or find `h5pp`, then no action is required since these are added automatically to the CMake target `h5pp::h5pp`. 
 
