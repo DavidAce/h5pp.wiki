@@ -1,4 +1,4 @@
-#### Compiler flags for Windows / MSVC
+## Compiler flags for Windows / MSVC
 To get h5pp working in MSVC the following compiler flags and definitions are recommended
 
 * `/permissive-` 
@@ -6,13 +6,6 @@ To get h5pp working in MSVC the following compiler flags and definitions are rec
 * `/D NOMINMAX`
 
 If you use CMake to install/find`h5pp`, then no action is required since these are added automatically to the CMake target `h5pp::h5pp`. 
-
-
-### Getting h5pp
-There are currently 4 ways to obtain `h5pp`:
-* `git clone https://github.com/DavidAce/h5pp.git` and install (see below)
-* From [conan-center](https://conan.io/center/h5pp/1.9.0)
-* (Ubuntu/Debian only) Download the [latest release](https://github.com/DavidAce/h5pp/releases) and install with apt: `sudo apt install ./h5pp_<version>_amd64.deb` 
 
 
 ### Install methods
